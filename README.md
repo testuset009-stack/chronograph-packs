@@ -2,11 +2,15 @@
 
 Public distribution repository for encrypted `.cfpx` card packs used by **Chronograph: Before or After?**.
 
-- `packs/chronograph.cfpx` — AES-256-GCM sealed pack synchronized automatically by the arcade cabinet Admin panel.
-- Raw files are encrypted and cannot be read directly by link without the build-time `PACK_SYNC_KEY`.
+Every `*.cfpx` file inside `packs/` is automatically discovered when the cabinet admin clicks **«Синхронізувати пакети»** and appears as its own selectable pack in the Admin multi-select.
 
-To publish an updated pack from the main app repository:
-```bash
-npx tsx scripts/seal-pack.ts ./my-cards.json ../chronograph-packs/packs/chronograph.cfpx "$PACK_SYNC_KEY"
-```
-Then commit and push `packs/chronograph.cfpx` to `main`.
+- `packs/ua-beer-craft.cfpx` — encrypted bonus pack (5 cards)
+- `packs/dnipro-legends.cfpx` — encrypted bonus pack (5 cards)
+
+### How to add a new pack
+1. Create a local JSON file with `{ "packId": "my-pack", "packTitle": "Назва пакета", "cards": [...] }`.
+2. Seal it from the main project folder:
+   ```bash
+   npx tsx scripts/seal-pack.ts ./my-pack.json ../chronograph-packs/packs/my-pack.cfpx "$PACK_SYNC_KEY"
+   ```
+3. Commit and push the new `.cfpx` file into `packs/` on `main`, then press **«Синхронізувати пакети»** in `/admin`.
